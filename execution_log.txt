@@ -1,0 +1,487 @@
+================================================================
+USE CASE 1: RETAIL BIG DATA ANALYTICS USING HADOOP & MAPREDUCE
+Complete Verified Execution Log (Apache Hadoop 3.3.6 + HDFS)
+================================================================
+
+--- HDFS INPUT & DEFAULT BLOCK FSCK + HADOOP STREAMING MAPREDUCE ---
+=== PHASE III: UPLOAD DATASET TO HDFS ===
+Found 1 items
+-rw-r--r--   1 antigravity supergroup      6.2 M 2026-12-30 07:44 /retail/input/retail_sales.csv
+--- HDFS FSCK (default 128 MiB block) ---
+Connecting to namenode via http://localhost:9870/fsck?ugi=antigravity&files=1&blocks=1&locations=1&path=%2Fretail%2Finput%2Fretail_sales.csv
+FSCK started by antigravity (auth:SIMPLE) from /127.0.0.1 for path /retail/input/retail_sales.csv at Wed Dec 30 07:44:35 UTC 2026
+
+/retail/input/retail_sales.csv 6496955 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-1705043652-192.168.0.2-1798616641446:blk_1073741825_1001 len=6496955 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	6496955 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 6496955 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 30 07:44:35 UTC 2026 in 22 milliseconds
+
+
+The filesystem under path '/retail/input/retail_sales.csv' is HEALTHY
+=== PHASE IV: HADOOP STREAMING MAPREDUCE ===
+fs.defaultFS = hdfs://localhost:9000
+Streaming JAR = /home/antigravity/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.3.6.jar
+Output path = /retail/output-20261230-074436-749
+2026-12-30 07:44:38,744 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-12-30 07:44:38,844 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+2026-12-30 07:44:38,844 INFO impl.MetricsSystemImpl: JobTracker metrics system started
+2026-12-30 07:44:38,860 WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-12-30 07:44:39,188 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-12-30 07:44:39,261 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-30 07:44:39,437 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_local2013067929_0001
+2026-12-30 07:44:39,437 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-30 07:44:39,694 INFO mapred.LocalDistributedCacheManager: Localized file:/home/antigravity/RetailAnalytics/mapper.py as file:/home/antigravity/hadoop_data/tmp/mapred/local/job_local2013067929_0001_654dfa73-a67c-4c8e-9df4-6ddc2bc42860/mapper.py
+2026-12-30 07:44:39,722 INFO mapred.LocalDistributedCacheManager: Localized file:/home/antigravity/RetailAnalytics/reducer.py as file:/home/antigravity/hadoop_data/tmp/mapred/local/job_local2013067929_0001_c61582e1-e173-467b-8000-f9871f768438/reducer.py
+2026-12-30 07:44:39,883 INFO mapreduce.Job: The url to track the job: http://localhost:8080/
+2026-12-30 07:44:39,885 INFO mapred.LocalJobRunner: OutputCommitter set in config null
+2026-12-30 07:44:39,889 INFO mapreduce.Job: Running job: job_local2013067929_0001
+2026-12-30 07:44:39,893 INFO mapred.LocalJobRunner: OutputCommitter is org.apache.hadoop.mapred.FileOutputCommitter
+2026-12-30 07:44:39,901 INFO output.FileOutputCommitter: File Output Committer Algorithm version is 2
+2026-12-30 07:44:39,901 INFO output.FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-30 07:44:39,959 INFO mapred.LocalJobRunner: Waiting for map tasks
+2026-12-30 07:44:39,968 INFO mapred.LocalJobRunner: Starting task: attempt_local2013067929_0001_m_000000_0
+2026-12-30 07:44:40,037 INFO output.FileOutputCommitter: File Output Committer Algorithm version is 2
+2026-12-30 07:44:40,038 INFO output.FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-30 07:44:40,070 INFO mapred.Task:  Using ResourceCalculatorProcessTree : [ ]
+2026-12-30 07:44:40,093 INFO mapred.MapTask: Processing split: hdfs://localhost:9000/retail/input/retail_sales.csv:0+6496955
+2026-12-30 07:44:40,118 INFO mapred.MapTask: numReduceTasks: 1
+2026-12-30 07:44:40,812 INFO mapred.MapTask: (EQUATOR) 0 kvi 26214396(104857584)
+2026-12-30 07:44:40,812 INFO mapred.MapTask: mapreduce.task.io.sort.mb: 100
+2026-12-30 07:44:40,813 INFO mapred.MapTask: soft limit at 83886080
+2026-12-30 07:44:40,813 INFO mapred.MapTask: bufstart = 0; bufvoid = 104857600
+2026-12-30 07:44:40,813 INFO mapred.MapTask: kvstart = 26214396; length = 6553600
+2026-12-30 07:44:40,820 INFO mapred.MapTask: Map output collector class = org.apache.hadoop.mapred.MapTask$MapOutputBuffer
+2026-12-30 07:44:40,832 INFO streaming.PipeMapRed: PipeMapRed exec [/opt/pyenv/shims/python3, mapper.py]
+2026-12-30 07:44:40,840 INFO Configuration.deprecation: mapred.work.output.dir is deprecated. Instead, use mapreduce.task.output.dir
+2026-12-30 07:44:40,842 INFO Configuration.deprecation: mapred.local.dir is deprecated. Instead, use mapreduce.cluster.local.dir
+2026-12-30 07:44:40,842 INFO Configuration.deprecation: map.input.file is deprecated. Instead, use mapreduce.map.input.file
+2026-12-30 07:44:40,843 INFO Configuration.deprecation: map.input.length is deprecated. Instead, use mapreduce.map.input.length
+2026-12-30 07:44:40,844 INFO Configuration.deprecation: mapred.job.id is deprecated. Instead, use mapreduce.job.id
+2026-12-30 07:44:40,844 INFO Configuration.deprecation: mapred.task.partition is deprecated. Instead, use mapreduce.task.partition
+2026-12-30 07:44:40,846 INFO Configuration.deprecation: map.input.start is deprecated. Instead, use mapreduce.map.input.start
+2026-12-30 07:44:40,847 INFO Configuration.deprecation: mapred.task.is.map is deprecated. Instead, use mapreduce.task.ismap
+2026-12-30 07:44:40,847 INFO Configuration.deprecation: mapred.task.id is deprecated. Instead, use mapreduce.task.attempt.id
+2026-12-30 07:44:40,848 INFO Configuration.deprecation: mapred.tip.id is deprecated. Instead, use mapreduce.task.id
+2026-12-30 07:44:40,849 INFO Configuration.deprecation: mapred.skip.on is deprecated. Instead, use mapreduce.job.skiprecords
+2026-12-30 07:44:40,850 INFO Configuration.deprecation: user.name is deprecated. Instead, use mapreduce.job.user.name
+2026-12-30 07:44:40,899 INFO mapreduce.Job: Job job_local2013067929_0001 running in uber mode : false
+2026-12-30 07:44:40,900 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-30 07:44:41,118 INFO streaming.PipeMapRed: R/W/S=1/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:41,118 INFO streaming.PipeMapRed: R/W/S=10/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:41,121 INFO streaming.PipeMapRed: R/W/S=100/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:41,133 INFO streaming.PipeMapRed: R/W/S=1000/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:41,708 INFO streaming.PipeMapRed: Records R/W=2047/1
+2026-12-30 07:44:42,046 INFO streaming.PipeMapRed: R/W/S=10000/56658/0 in:10000=10000/1 [rec/s] out:56658=56658/1 [rec/s]
+2026-12-30 07:44:45,743 INFO streaming.PipeMapRed: R/W/S=100000/778299/0 in:25000=100000/4 [rec/s] out:194574=778299/4 [rec/s]
+2026-12-30 07:44:45,855 INFO streaming.PipeMapRed: MRErrorThread done
+2026-12-30 07:44:45,856 INFO streaming.PipeMapRed: mapRedFinished
+2026-12-30 07:44:45,859 INFO mapred.LocalJobRunner: 
+2026-12-30 07:44:45,859 INFO mapred.MapTask: Starting flush of map output
+2026-12-30 07:44:45,859 INFO mapred.MapTask: Spilling map output
+2026-12-30 07:44:45,859 INFO mapred.MapTask: bufstart = 0; bufend = 15949267; bufvoid = 104857600
+2026-12-30 07:44:45,859 INFO mapred.MapTask: kvstart = 26214396(104857584); kvend = 23014400(92057600); length = 3199997/6553600
+2026-12-30 07:44:46,924 INFO mapred.MapTask: Finished spill 0
+2026-12-30 07:44:46,941 INFO mapred.Task: Task:attempt_local2013067929_0001_m_000000_0 is done. And is in the process of committing
+2026-12-30 07:44:46,947 INFO mapred.LocalJobRunner: Records R/W=2047/1
+2026-12-30 07:44:46,949 INFO mapred.Task: Task 'attempt_local2013067929_0001_m_000000_0' done.
+2026-12-30 07:44:46,957 INFO mapred.Task: Final Counters for attempt_local2013067929_0001_m_000000_0: Counters: 23
+	File System Counters
+		FILE: Number of bytes read=143098
+		FILE: Number of bytes written=18348608
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=6496955
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=5
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=1
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=100001
+		Map output records=800000
+		Map output bytes=15949267
+		Map output materialized bytes=17549273
+		Input split bytes=103
+		Combine input records=0
+		Spilled Records=800000
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=0
+		Total committed heap usage (bytes)=384827392
+	File Input Format Counters 
+		Bytes Read=6496955
+2026-12-30 07:44:46,957 INFO mapred.LocalJobRunner: Finishing task: attempt_local2013067929_0001_m_000000_0
+2026-12-30 07:44:46,958 INFO mapred.LocalJobRunner: map task executor complete.
+2026-12-30 07:44:46,968 INFO mapred.LocalJobRunner: Waiting for reduce tasks
+2026-12-30 07:44:46,969 INFO mapred.LocalJobRunner: Starting task: attempt_local2013067929_0001_r_000000_0
+2026-12-30 07:44:46,984 INFO output.FileOutputCommitter: File Output Committer Algorithm version is 2
+2026-12-30 07:44:46,985 INFO output.FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+2026-12-30 07:44:46,985 INFO mapred.Task:  Using ResourceCalculatorProcessTree : [ ]
+2026-12-30 07:44:46,993 INFO mapred.ReduceTask: Using ShuffleConsumerPlugin: org.apache.hadoop.mapreduce.task.reduce.Shuffle@30e3a826
+2026-12-30 07:44:46,996 WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-12-30 07:44:47,021 INFO reduce.MergeManagerImpl: MergerManager: memoryLimit=2844996352, maxSingleShuffleLimit=711249088, mergeThreshold=1877697664, ioSortFactor=10, memToMemMergeOutputsThreshold=10
+2026-12-30 07:44:47,025 INFO reduce.EventFetcher: attempt_local2013067929_0001_r_000000_0 Thread started: EventFetcher for fetching Map Completion Events
+2026-12-30 07:44:47,231 INFO reduce.LocalFetcher: localfetcher#1 about to shuffle output of map attempt_local2013067929_0001_m_000000_0 decomp: 17549269 len: 17549273 to MEMORY
+2026-12-30 07:44:47,399 INFO reduce.InMemoryMapOutput: Read 17549269 bytes from map-output for attempt_local2013067929_0001_m_000000_0
+2026-12-30 07:44:47,402 INFO reduce.MergeManagerImpl: closeInMemoryFile -> map-output of size: 17549269, inMemoryMapOutputs.size() -> 1, commitMemory -> 0, usedMemory ->17549269
+2026-12-30 07:44:47,404 INFO reduce.EventFetcher: EventFetcher is interrupted.. Returning
+2026-12-30 07:44:47,405 INFO mapred.LocalJobRunner: 1 / 1 copied.
+2026-12-30 07:44:47,405 INFO reduce.MergeManagerImpl: finalMerge called with 1 in-memory map-outputs and 0 on-disk map-outputs
+2026-12-30 07:44:47,415 INFO mapred.Merger: Merging 1 sorted segments
+2026-12-30 07:44:47,415 INFO mapred.Merger: Down to the last merge-pass, with 1 segments left of total size: 17549247 bytes
+2026-12-30 07:44:47,876 INFO reduce.MergeManagerImpl: Merged 1 segments, 17549269 bytes to disk to satisfy reduce memory limit
+2026-12-30 07:44:47,876 INFO reduce.MergeManagerImpl: Merging 1 files, 17549273 bytes from disk
+2026-12-30 07:44:47,878 INFO reduce.MergeManagerImpl: Merging 0 segments, 0 bytes from memory into reduce
+2026-12-30 07:44:47,878 INFO mapred.Merger: Merging 1 sorted segments
+2026-12-30 07:44:47,880 INFO mapred.Merger: Down to the last merge-pass, with 1 segments left of total size: 17549247 bytes
+2026-12-30 07:44:47,900 INFO mapred.LocalJobRunner: 1 / 1 copied.
+2026-12-30 07:44:47,909 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-30 07:44:47,910 INFO streaming.PipeMapRed: PipeMapRed exec [/opt/pyenv/shims/python3, reducer.py]
+2026-12-30 07:44:47,913 INFO Configuration.deprecation: mapred.job.tracker is deprecated. Instead, use mapreduce.jobtracker.address
+2026-12-30 07:44:47,915 INFO Configuration.deprecation: mapred.map.tasks is deprecated. Instead, use mapreduce.job.maps
+2026-12-30 07:44:47,967 INFO streaming.PipeMapRed: R/W/S=1/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:47,967 INFO streaming.PipeMapRed: R/W/S=10/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:47,969 INFO streaming.PipeMapRed: R/W/S=100/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:47,979 INFO streaming.PipeMapRed: R/W/S=1000/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:48,729 INFO streaming.PipeMapRed: R/W/S=10000/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:48,888 INFO streaming.PipeMapRed: R/W/S=100000/0/0 in:NA [rec/s] out:NA [rec/s]
+2026-12-30 07:44:49,014 INFO streaming.PipeMapRed: R/W/S=200000/0/0 in:200000=200000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,128 INFO streaming.PipeMapRed: R/W/S=300000/0/0 in:300000=300000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,257 INFO streaming.PipeMapRed: R/W/S=400000/0/0 in:400000=400000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,368 INFO streaming.PipeMapRed: R/W/S=500000/0/0 in:500000=500000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,489 INFO streaming.PipeMapRed: R/W/S=600000/0/0 in:600000=600000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,609 INFO streaming.PipeMapRed: R/W/S=700000/0/0 in:700000=700000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,723 INFO streaming.PipeMapRed: R/W/S=800000/0/0 in:800000=800000/1 [rec/s] out:0=0/1 [rec/s]
+2026-12-30 07:44:49,731 INFO streaming.PipeMapRed: Records R/W=800000/1
+2026-12-30 07:44:49,734 INFO streaming.PipeMapRed: MRErrorThread done
+2026-12-30 07:44:49,736 INFO streaming.PipeMapRed: mapRedFinished
+2026-12-30 07:44:49,795 INFO mapred.Task: Task:attempt_local2013067929_0001_r_000000_0 is done. And is in the process of committing
+2026-12-30 07:44:49,800 INFO mapred.LocalJobRunner: 1 / 1 copied.
+2026-12-30 07:44:49,800 INFO mapred.Task: Task attempt_local2013067929_0001_r_000000_0 is allowed to commit now
+2026-12-30 07:44:49,824 INFO output.FileOutputCommitter: Saved output of task 'attempt_local2013067929_0001_r_000000_0' to hdfs://localhost:9000/retail/output-20261230-074436-749
+2026-12-30 07:44:49,826 INFO mapred.LocalJobRunner: Records R/W=800000/1 > reduce
+2026-12-30 07:44:49,826 INFO mapred.Task: Task 'attempt_local2013067929_0001_r_000000_0' done.
+2026-12-30 07:44:49,826 INFO mapred.Task: Final Counters for attempt_local2013067929_0001_r_000000_0: Counters: 30
+	File System Counters
+		FILE: Number of bytes read=35241676
+		FILE: Number of bytes written=35897881
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=6496955
+		HDFS: Number of bytes written=5863
+		HDFS: Number of read operations=10
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=3
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=278
+		Reduce shuffle bytes=17549273
+		Reduce input records=800000
+		Reduce output records=278
+		Spilled Records=800000
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=18
+		Total committed heap usage (bytes)=384827392
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Output Format Counters 
+		Bytes Written=5863
+2026-12-30 07:44:49,826 INFO mapred.LocalJobRunner: Finishing task: attempt_local2013067929_0001_r_000000_0
+2026-12-30 07:44:49,827 INFO mapred.LocalJobRunner: reduce task executor complete.
+2026-12-30 07:44:49,910 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-30 07:44:49,911 INFO mapreduce.Job: Job job_local2013067929_0001 completed successfully
+2026-12-30 07:44:49,922 INFO mapreduce.Job: Counters: 36
+	File System Counters
+		FILE: Number of bytes read=35384774
+		FILE: Number of bytes written=54246489
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=12993910
+		HDFS: Number of bytes written=5863
+		HDFS: Number of read operations=15
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=4
+		HDFS: Number of bytes read erasure-coded=0
+	Map-Reduce Framework
+		Map input records=100001
+		Map output records=800000
+		Map output bytes=15949267
+		Map output materialized bytes=17549273
+		Input split bytes=103
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=278
+		Reduce shuffle bytes=17549273
+		Reduce input records=800000
+		Reduce output records=278
+		Spilled Records=1600000
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=18
+		Total committed heap usage (bytes)=769654784
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=6496955
+	File Output Format Counters 
+		Bytes Written=5863
+2026-12-30 07:44:49,922 INFO streaming.StreamJob: Output directory: /retail/output-20261230-074436-749
+=== PHASE V: VERIFY MAPREDUCE OUTPUT ===
+Found 2 items
+-rw-r--r--   1 antigravity supergroup          0 2026-12-30 07:44 /retail/output-20261230-074436-749/_SUCCESS
+-rw-r--r--   1 antigravity supergroup       5863 2026-12-30 07:44 /retail/output-20261230-074436-749/part-00000
+_SUCCESS marker verified!
+--- First 20 lines of results.txt ---
+CATEGORY|Appliances	504524000
+CATEGORY|Clothing	77560600
+CATEGORY|Electronics	1466622300
+CATEGORY|Furniture	434452500
+CATEGORY|Grocery	14549520
+DAY|2026-12-01	356861200
+DAY|2026-12-02	354930860
+DAY|2026-12-03	353627485
+DAY|2026-12-04	360171580
+DAY|2026-12-05	356952285
+DAY|2026-12-06	351588510
+DAY|2026-12-07	363577000
+HOUR|00	112317175
+HOUR|01	103243610
+HOUR|02	101962475
+HOUR|03	101145400
+HOUR|04	103572995
+HOUR|05	107681280
+HOUR|06	110038315
+HOUR|07	103947320
+--- TOTAL lines ---
+TOTAL|Revenue	2497708920
+TOTAL|Transactions	100000
+--- First 10 STORE lines ---
+STORE|S001	12712595
+STORE|S002	13573570
+STORE|S003	13581905
+STORE|S004	13666030
+STORE|S005	14500760
+STORE|S006	12735010
+STORE|S007	12620645
+STORE|S008	11732400
+STORE|S009	11283060
+STORE|S010	11687070
+--- Line count of results.txt ---
+278 results.txt
+
+--- DASHBOARD & HDFS 1 MiB BLOCK SPLITTING / REPLICATION DEMO ---
+=== PHASE VI: BUSINESS INTELLIGENCE DASHBOARD ===
+
+===== RETAIL BUSINESS SUMMARY =====
+Revenue: 2,497,708,920
+Transactions: 100,000
+
+Highest revenue store:
+Metric Name    Value
+ STORE S155 16111050
+
+Lowest revenue store:
+Metric Name   Value
+ STORE S106 9444410
+
+Top 10 best-selling products:
+        Name  Value
+  Headphones  15485
+    Keyboard  15399
+         Fan  15242
+ Cooking Oil  15234
+       Mixer  15216
+        Rice  15197
+     T-Shirt  15181
+       Jeans  15108
+Refrigerator  15028
+      Laptop  15024
+
+Peak sales hour:
+Metric Name     Value
+  HOUR   00 112317175
+
+===== SALES DROP ALERTS =====
+No daily sales drop of 10% or more detected.
+
+All reports generated in the reports folder.
+--- Files in reports/ ---
+total 344K
+-rw-r--r-- 1 antigravity antigravity 215 Dec 30 07:45 bottom_stores.csv
+-rw-r--r-- 1 antigravity antigravity 51K Dec 30 07:45 category_revenue.png
+-rw-r--r-- 1 antigravity antigravity 328 Dec 30 07:45 daily_sales.csv
+-rw-r--r-- 1 antigravity antigravity 76K Dec 30 07:45 daily_sales.png
+-rw-r--r-- 1 antigravity antigravity 89K Dec 30 07:45 hourly_sales.png
+-rw-r--r-- 1 antigravity antigravity  33 Dec 30 07:45 sales_alerts.csv
+-rw-r--r-- 1 antigravity antigravity 43K Dec 30 07:45 store_revenue.png
+-rw-r--r-- 1 antigravity antigravity 239 Dec 30 07:45 top_products.csv
+-rw-r--r-- 1 antigravity antigravity 59K Dec 30 07:45 top_products.png
+-rw-r--r-- 1 antigravity antigravity 218 Dec 30 07:45 top_stores.csv
+=== PHASE VII: HDFS BLOCK SPLITTING & REPLICATION DEMO ===
+--- FSCK (1 MiB block size) ---
+Connecting to namenode via http://localhost:9870/fsck?ugi=antigravity&files=1&blocks=1&locations=1&path=%2Fretail%2Fblockdemo%2Fretail_sales.csv
+FSCK started by antigravity (auth:SIMPLE) from /127.0.0.1 for path /retail/blockdemo/retail_sales.csv at Wed Dec 30 07:45:23 UTC 2026
+
+/retail/blockdemo/retail_sales.csv 6496955 bytes, replicated: replication=1, 7 block(s):  OK
+0. BP-1705043652-192.168.0.2-1798616641446:blk_1073741827_1003 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+1. BP-1705043652-192.168.0.2-1798616641446:blk_1073741828_1004 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+2. BP-1705043652-192.168.0.2-1798616641446:blk_1073741829_1005 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+3. BP-1705043652-192.168.0.2-1798616641446:blk_1073741830_1006 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+4. BP-1705043652-192.168.0.2-1798616641446:blk_1073741831_1007 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+5. BP-1705043652-192.168.0.2-1798616641446:blk_1073741832_1008 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+6. BP-1705043652-192.168.0.2-1798616641446:blk_1073741833_1009 len=205499 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	6496955 B
+ Total files:	1
+ Total blocks (validated):	7 (avg. block size 928136 B)
+ Minimally replicated blocks:	7 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 30 07:45:23 UTC 2026 in 4 milliseconds
+
+
+The filesystem under path '/retail/blockdemo/retail_sales.csv' is HEALTHY
+--- Set replication factor to 1 and verify ---
+Replication 1 set: /retail/blockdemo/retail_sales.csv
+Waiting for /retail/blockdemo/retail_sales.csv ... done
+Connecting to namenode via http://localhost:9870/fsck?ugi=antigravity&files=1&blocks=1&locations=1&path=%2Fretail%2Fblockdemo%2Fretail_sales.csv
+FSCK started by antigravity (auth:SIMPLE) from /127.0.0.1 for path /retail/blockdemo/retail_sales.csv at Wed Dec 30 07:45:27 UTC 2026
+
+/retail/blockdemo/retail_sales.csv 6496955 bytes, replicated: replication=1, 7 block(s):  OK
+0. BP-1705043652-192.168.0.2-1798616641446:blk_1073741827_1003 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+1. BP-1705043652-192.168.0.2-1798616641446:blk_1073741828_1004 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+2. BP-1705043652-192.168.0.2-1798616641446:blk_1073741829_1005 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+3. BP-1705043652-192.168.0.2-1798616641446:blk_1073741830_1006 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+4. BP-1705043652-192.168.0.2-1798616641446:blk_1073741831_1007 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+5. BP-1705043652-192.168.0.2-1798616641446:blk_1073741832_1008 len=1048576 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+6. BP-1705043652-192.168.0.2-1798616641446:blk_1073741833_1009 len=205499 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-938510f8-2e73-4e1c-a2b1-6155cb8a475d,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	6496955 B
+ Total files:	1
+ Total blocks (validated):	7 (avg. block size 928136 B)
+ Minimally replicated blocks:	7 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 30 07:45:27 UTC 2026 in 8 milliseconds
+
+
+The filesystem under path '/retail/blockdemo/retail_sales.csv' is HEALTHY
+--- HDFS directory tree under /retail ---
+drwxr-xr-x   - antigravity supergroup          0 2026-12-30 07:45 /retail/blockdemo
+-rw-r--r--   1 antigravity supergroup      6.2 M 2026-12-30 07:45 /retail/blockdemo/retail_sales.csv
+drwxr-xr-x   - antigravity supergroup          0 2026-12-30 07:44 /retail/input
+-rw-r--r--   1 antigravity supergroup      6.2 M 2026-12-30 07:44 /retail/input/retail_sales.csv
+drwxr-xr-x   - antigravity supergroup          0 2026-12-30 07:44 /retail/output-20261230-074436-749
+-rw-r--r--   1 antigravity supergroup          0 2026-12-30 07:44 /retail/output-20261230-074436-749/_SUCCESS
+-rw-r--r--   1 antigravity supergroup      5.7 K 2026-12-30 07:44 /retail/output-20261230-074436-749/part-00000
